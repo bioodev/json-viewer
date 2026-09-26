@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="noche">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Viewer</title>
+<meta name="description" content="Visor y formateador de JSON local en el navegador. Sin servidor, sin cuentas, sin subir nada.">
+<link rel="stylesheet" href="./app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2358a6ff'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' text-anchor='middle' fill='%230b0e14'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<script>
+  // Captor de errores de carga: si algún módulo falla, el mensaje queda
+  // en un atributo del <html> y en el título (visible en cualquier cliente).
+  window.__errs = [];
+  function __rec(kind, msg) {
+    window.__errs.push(kind + ': ' + msg);
+    document.documentElement.dataset.jsError = (kind + ': ' + msg).slice(0, 300);
+    document.title = '[ERR] ' + msg.slice(0, 80);
+  }
+  window.addEventListener('error', (e) => __rec('error', e.message + ' @ ' + (e.filename || '?') + ':' + (e.lineno || 0)));
+  window.addEventListener('unhandledrejection', (e) => __rec('rejection', (e.reason && e.reason.message) || String(e.reason)));
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "preact": "./vendor/preact/dist/preact.module.js",
+    "preact/hooks": "./vendor/preact/hooks/dist/hooks.module.js",
+    "@preact/signals": "./vendor/@preact/signals/dist/signals.module.js",
+    "@preact/signals-core": "./vendor/@preact/signals-core/dist/signals-core.module.js",
+    "htm": "./vendor/htm/dist/htm.module.js",
+    "@codemirror/state": "./vendor/@codemirror/state/dist/index.js",
+    "@codemirror/view": "./vendor/@codemirror/view/dist/index.js",
+    "@codemirror/commands": "./vendor/@codemirror/commands/dist/index.js",
+    "@codemirror/language": "./vendor/@codemirror/language/dist/index.js",
+    "@codemirror/lang-json": "./vendor/@codemirror/lang-json/dist/index.js",
+    "@codemirror/lint": "./vendor/@codemirror/lint/dist/index.js",
+    "@codemirror/search": "./vendor/@codemirror/search/dist/index.js",
+    "@codemirror/autocomplete": "./vendor/@codemirror/autocomplete/dist/index.js",
+    "@lezer/common": "./vendor/@lezer/common/dist/index.js",
+    "@lezer/highlight": "./vendor/@lezer/highlight/dist/index.js",
+    "@lezer/lr": "./vendor/@lezer/lr/dist/index.js",
+    "@lezer/json": "./vendor/@lezer/json/dist/index.js",
+    "@marijn/find-cluster-break": "./vendor/@marijn/find-cluster-break/dist/index.js",
+    "style-mod": "./vendor/style-mod/index.js",
+    "w3c-keyname": "./vendor/w3c-keyname/dist/index.js",
+    "crelt": "./vendor/crelt/dist/index.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<noscript>Esta herramienta necesita JavaScript. Todo el procesamiento ocurre en tu navegador.</noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

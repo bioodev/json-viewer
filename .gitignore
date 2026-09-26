@@ -1,0 +1,8 @@
+# tooling / entorno
+.DS_Store
+*.log
+*.tmp
+
+# verificaciones locales: se regeneran, no van al repo
+/jv-verify/
+verify.sh
