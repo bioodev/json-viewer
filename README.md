@@ -1,26 +1,52 @@
-# JSON Viewer
+# 🧩 JSON Viewer
 
-Visor, formateador y **reparador** de JSON. Todo en el navegador: sin servidor,
-sin cuentas, sin build, sin una sola petición a un tercero.
+![Preact](https://img.shields.io/badge/Preact-10-blue?logo=preact) ![CodeMirror](https://img.shields.io/badge/CodeMirror-6-blue) ![JavaScript](https://img.shields.io/badge/JavaScript-sin%20build-blue?logo=javascript) ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
-Abre `index.html` y ya. No hay paso de instalación.
+> Visor, formateador y **reparador** de JSON. Todo en el navegador: sin servidor propio, sin cuentas, sin build y sin peticiones a terceros.
 
+![JSON Viewer reparando un texto que no era JSON válido](docs/05-reparacion.png)
+
+## ✨ Qué incluye
+
+- **Validación** con línea y columna reales, en español.
+- **Formato:** formatear, minificar y quitar espacios.
+- **Reparación** de JSON roto, explicando cada corrección.
+- **Árbol** expandible con contadores por rama.
+- **6 paletas** de color con contraste WCAG medido.
+- **Exportación** a `.json` y `.md`.
+
+## 🔄 Cómo funciona
+
+```text
+texto pegado o archivo
+ │
+ ├─▶ JSON válido ─────────────────────┐
+ └─▶ JSON roto ─▶ reparador ─▶ aviso ─┤
+                                      ▼
+                       árbol, formato y exportación
 ```
-python3 -m http.server 8903      # o cualquier servidor estático
+
+---
+
+## ⚙️ Requisitos
+
+| | Qué | Para qué |
+|---|---|---|
+| 🌐 | Un navegador moderno | Usar la app |
+| 🐍 | Python 3 u otro servidor estático | Servir los módulos (con `file://` no carga) |
+| 🟩 | Node.js | Correr las pruebas |
+
+## 🚀 Uso
+
+No hay paso de instalación. Desde la carpeta del repositorio:
+
+```bash
+python3 -m http.server 8903
 ```
 
-(Se necesita un servidor porque la app usa módulos ES. Con `file://` no carga.)
+Abre <http://localhost:8903>.
 
-## Qué hace
-
-- **Validar** con línea y columna reales, en español
-- **Formatear** / minificar / quitar espacios en blanco
-- **Reparar** JSON roto en vez de rendirse
-- **Árbol** expandible con contadores por rama
-- **Plantillas de color** (6 paletas, contraste WCAG medido)
-- **Exportar** a `.json` y `.md`
-
-## El reparador
+## 🔧 El reparador
 
 Es la parte que la distingue. Si el JSON no es válido del todo, no dice
 "error" y se acaba: intenta repararlo y **explica qué corrigió**.
@@ -49,7 +75,7 @@ La regla de oro del reparador es que **no descarta valores en silencio**. Si no
 entiende un token, lo conserva como `null` visible y lo reporta, o falla
 explícitamente. Está verificado por tests:
 
-```
+```text
 tools/json-invariants.test.mjs   # borra cada coma del JSON y comprueba
                                  # que ninguna hoja desaparece
 ```
@@ -57,36 +83,54 @@ tools/json-invariants.test.mjs   # borra cada coma del JSON y comprueba
 Única excepción documentada: borrar la coma entre dos números dentro de un
 array los fusiona (`[2,3]` → `[23]`). Ningún reparador puede detectarlo.
 
-## Privacidad
+## 🔐 Privacidad
 
-- 0 peticiones a terceros (verificado en cada test de navegador)
-- El texto se guarda en el `localStorage` de tu navegador, nunca sale
-- Las librerías están vendorizadas en `vendor/`, no vienen de un CDN
-- Sin analítica, sin cuentas, sin base de datos
+- Sin peticiones a terceros.
+- El texto se guarda en el `localStorage` de tu navegador; no se envía.
+- Las librerías están incluidas en `vendor/`, no vienen de un CDN.
+- Sin analítica, sin cuentas y sin base de datos.
 
-## Tests
+## 🧪 Pruebas
 
 ```bash
 node --test tools/json-core.test.mjs        # 20  motor
 node --test tools/json-repair.test.mjs      # 27  reparaciones
 node --test tools/json-invariants.test.mjs  # 17  no pérdida de datos
 python3 tools/contrast.py                   # contraste WCAG de las paletas
+```
 
-# navegador real (Chromium + CDP), pulsa botones de verdad
-python3 tools/verify.py 8903                # 57
+Con el servidor levantado, las pruebas en navegador piden `chromium` en el PATH y el paquete `websocket-client`:
+
+```bash
+python3 tools/verify.py 8903                # 57 comprobaciones
 python3 tools/screenshots.py                # capturas en docs/
 ```
 
-## Stack
+## ⚠️ Limitaciones
 
-Preact 10 + CodeMirror 6, sin bundler. Módulos ES servidos como archivos
-propios vía import map. 323 KB gzip en total, 43 KB de código propio.
+- Si se borra la coma entre dos números de un array, se fusionan (`[2,3]` → `[23]`) y ningún reparador puede detectarlo.
+- Las reglas de reparación están fijas en el código.
+- Las comprobaciones en navegador usan Chrome; no se ha probado en otros navegadores.
+- El texto queda guardado en el navegador: en un equipo compartido, borra los datos del sitio al terminar.
 
-Monaco se descartó: el paquete pesa 97 MB y carga ~7 MB de workers.
-CodeMirror 6 pesa 1,16 MB sin comprimir.
+## 🗂️ Estructura
 
-## Roadmap
+```text
+index.html, app.js, app.css  ← la app
+src/                         ← motor, reparador y vistas
+tools/                       ← pruebas y capturas
+vendor/                      ← librerías de terceros
+docs/                        ← capturas
+```
 
-Ver [`ROADMAP.md`](ROADMAP.md). Lo pendiente: sistema de reglas extensible
-(las reglas están hardcodeadas ahora), Phosphor Icons, toast por corrección,
-deshacer/historial, y property-based testing.
+Usa Preact 10 y CodeMirror 6, sin bundler: módulos ES con import map. Lo pendiente está en el [ROADMAP](ROADMAP.md).
+
+---
+
+## ⚖️ Licencia
+
+Código propio con licencia [MIT](LICENSE). Las librerías de `vendor/` conservan las suyas: ver [LICENCIAS-TERCEROS.md](LICENCIAS-TERCEROS.md).
+
+## 👤 Autoría
+
+Proyecto de Enrique Fernández Mora (@bioodev). Lo escribió su agente de IA (Hermes), bajo su dirección.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Capturas de pantalla del JSON Viewer en varios temas (Chromium + CDP)."""
+from pathlib import Path
 import base64
 import json
 import os
@@ -11,7 +12,7 @@ import urllib.request
 import websocket
 
 PORT = int(os.environ.get("JV_PORT", "8903"))
-OUT = "/root/jsonviewer/docs"
+OUT = str(Path(__file__).resolve().parent.parent / "docs")
 DEBUG = 9444
 
 SAMPLE = json.dumps(

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Captura del caso de reparación: JSON válido + basura al final."""
+from pathlib import Path
 import base64
 import json
 import os
@@ -11,7 +12,7 @@ import urllib.request
 import websocket
 
 PORT = int(os.environ.get("JV_PORT", "8903"))
-OUT = "/root/jsonviewer/docs"
+OUT = str(Path(__file__).resolve().parent.parent / "docs")
 DEBUG = 9455
 CASO = '{\n  "usuario": {\n    "id": 42,\n    "nombre": "Ana"\n  },\n  "ok": true\n}\nesto no es json'
 
