@@ -4,6 +4,8 @@
 
 > Visor, formateador y **reparador** de JSON. Todo en el navegador: sin servidor propio, sin cuentas, sin build y sin peticiones a terceros.
 
+**Demo:** https://json-viewer-bioodev.netlify.app
+
 ![JSON Viewer reparando un texto que no era JSON válido](docs/05-reparacion.png)
 
 ## ✨ Qué incluye
