@@ -1,0 +1,59 @@
+trama 1
+id: json-viewer
+tipo: arquitectura
+titulo: JSON Viewer
+subtitulo: Ver, reparar y exportar JSON sin salir del navegador
+fuente: src/
+icono: text-box-outline
+autor: bioodev
+fecha: dic 2026
+
+insignia: Sin build | console
+insignia: licencia MIT | license
+
+zona entrada : ENTRADA
+  icono: monitor
+  color: 1
+zona nucleo : EN TU NAVEGADOR
+  icono: package-variant-closed
+  color: 2
+zona salida : RESULTADO
+  icono: text-box-outline
+  color: 3
+
+nodo texto [entrada] Texto o archivo
+  detalle: aunque esté roto
+  icono: text-box-outline
+nodo editor [nucleo] Editor
+  detalle: CodeMirror 6
+  icono: console
+nodo valido [nucleo] JSON.parse
+  detalle: si es válido
+  icono: text-box-outline
+  columna: 2
+nodo roto [nucleo] Reparador
+  detalle: avisa cada cambio
+  icono: robot-outline
+  columna: 2
+nodo salida [salida] Árbol y exportación
+  detalle: .json y .md
+  icono: monitor
+
+texto -> editor
+editor -> valido
+  ruta: 1
+editor -> roto
+  ruta: 2
+valido -> salida
+  ruta: 1
+roto -> salida
+  ruta: 2
+
+leyenda: 1 | JSON válido: pasa directo
+leyenda: 2 | JSON roto: se repara y avisa
+cifra: 64 | pruebas | tools
+cifra: 0 | terceros | chart-box-outline
+cifra: 6 | paletas | monitor
+limite: Reglas de reparación fijas | alert-circle-outline
+limite: Solo probado en Chrome | alert-circle-outline
+limite: Guarda el texto en el navegador | alert-circle-outline

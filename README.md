@@ -19,14 +19,9 @@
 
 ## 🔄 Cómo funciona
 
-```text
-texto pegado o archivo
- │
- ├─▶ JSON válido ─────────────────────┐
- └─▶ JSON roto ─▶ reparador ─▶ aviso ─┤
-                                      ▼
-                       árbol, formato y exportación
-```
+![Arquitectura: el texto entra al editor; si es JSON válido lo lee JSON.parse y, si está roto, lo corrige el reparador; ambos caminos llegan al árbol y la exportación](docs/arquitectura.png)
+
+Si el JSON es válido pasa directo; si está roto, el reparador lo corrige y avisa. El diagrama se genera con [Trama](https://github.com/bioodev/trama) desde [docs/arquitectura.trama](docs/arquitectura.trama).
 
 ---
 
